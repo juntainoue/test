@@ -1,165 +1,37 @@
 <!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#1d5140" />
-    <meta
-      name="description"
-      content="食べたい料理を選ぶと、食材を使い回す数日分の夕食と買い物リストをつくる、一人暮らし向けの献立アプリ。"
-    />
-    <title>ごはん計画 | 献立と買い物</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="top">
-      <div class="wrap brand">
-        <span class="logo">🍳</span>
-        <h1>ごはん計画</h1>
-      </div>
-    </header>
-    <main class="main wrap">
-      <nav class="tabs" aria-label="画面切り替え">
-        <button class="tab active" data-tab="usekiri">🧺 使い切り計画</button
-        ><button class="tab" data-tab="recipes">📖 レシピ</button>
-      </nav>
-      <section id="page-usekiri" aria-labelledby="ukTitle">
-        <div class="card">
-          <div class="uk-head">
-            <h2 id="ukTitle" class="uk-title">何を食べる？</h2>
-            <label class="uk-days"
-              ><select id="ukDays" aria-label="日数">
-                <option value="1">1日分</option>
-                <option value="2">2日分</option>
-                <option value="3" selected>3日分</option>
-                <option value="4">4日分</option>
-                <option value="5">5日分</option>
-                <option value="6">6日分</option>
-                <option value="7">7日分</option>
-              </select></label
-            >
-          </div>
-          <div id="ukDishGrid" class="uk-dish-grid"></div>
-          <button id="ukMoreDishes" class="btn ghost uk-more" type="button" hidden>
-            もっと見る
-          </button>
-          <details class="uk-opts">
-            <summary>こだわり条件</summary>
-            <div class="settings uk-conditions">
-              <label
-                >調理時間<select id="ukTime">
-                  <option value="">指定なし</option>
-                  <option value="15">15分以内</option>
-                  <option value="20">20分以内</option>
-                  <option value="30">30分以内</option>
-                  <option value="45">45分以内</option>
-                </select></label
-              ><label
-                >冷凍<select id="ukFreeze">
-                  <option value="yes">できる</option>
-                  <option value="no">できない</option>
-                </select></label
-              ><label
-                >作り置き<select id="ukMakeAhead">
-                  <option value="no">しない</option>
-                  <option value="yes">する</option>
-                </select></label
-              ><label
-                >同じ料理<select id="ukRepeat">
-                  <option value="no">続けない</option>
-                  <option value="yes">続けてもいい</option>
-                </select></label
-              >
-            </div>
-          </details>
-          <details class="uk-opts" id="ukPantryBox">
-            <summary>家にある食材を使う</summary>
-            <div class="uk-pantry-add">
-              <input
-                id="ukPantryInput"
-                class="search"
-                type="text"
-                placeholder="例：キャベツ"
-                aria-label="家にある食材"
-              /><button id="ukPantryAdd" class="btn secondary" type="button">追加</button>
-            </div>
-            <p id="ukPantrySuggest" class="small muted" role="status"></p>
-            <ul id="ukPantryList" class="uk-pantry"></ul>
-          </details>
-          <p id="ukMessage" class="info" role="status" aria-live="polite"></p>
-          <div hidden>
-            <button id="ukAi" type="button">AI</button>
-            <p id="ukAiMessage" role="status"></p>
-            <ul id="ukAiRejected"></ul>
-          </div>
-        </div>
-        <div class="card" id="ukPlanCard">
-          <div class="sectionhead">
-            <h2>献立</h2>
-            <button id="ukRegenerate" class="btn ghost" type="button">作り直す</button>
-          </div>
-          <div id="ukWarnings" class="uk-warnings" role="status"></div>
-          <ol id="ukPlan" class="uk-plan"></ol>
-        </div>
-        <div class="card" id="ukShopCard">
-          <div class="sectionhead">
-            <h2>買い物</h2>
-            <button id="ukCopy" class="btn secondary" type="button">コピー</button>
-          </div>
-          <div id="ukShop" class="uk-shop"></div>
-          <div class="actions">
-            <button id="ukReplan" class="btn" type="button">この量で献立を調整</button>
-          </div>
-          <p id="ukReplanMessage" class="info" role="status" aria-live="polite"></p>
-        </div>
-        <div class="card" id="ukLeftCard">
-          <h2>余る食材</h2>
-          <div id="ukLeftovers"></div>
-        </div>
-      </section>
-      <section id="page-recipes" class="hidden">
-        <div class="card">
-          <div class="uk-head">
-            <input
-              id="recipeSearch"
-              class="search"
-              type="search"
-              placeholder="料理名・食材"
-              aria-label="料理名や食材で探す"
-            />
-            <label class="favorite-filter"
-              ><input id="favoritesOnly" type="checkbox" /> ♥のみ</label
-            >
-          </div>
-          <div id="recipeGrid" class="recipes"></div>
-        </div>
-      </section>
-      <footer class="footer">
-        写真はAI生成のイメージです（副菜は献立に含みません）。栄養値は未検証の目安です。アレルギーや食材の状態はご自身で確認してください。データはこの端末にだけ保存されます。
-      </footer>
-    </main>
-    <dialog id="detail">
-      <div class="dialog-body">
-        <div class="sectionhead">
-          <h2 id="detailTitle"></h2>
-          <button id="closeDetail" class="btn ghost" aria-label="閉じる">
-            閉じる
-          </button>
-        </div>
-        <div id="detailImage"></div>
-        <p id="detailMeta" class="muted"></p>
-        <h3>材料（<span id="detailServings"></span>人分）</h3>
-        <ul id="detailIngredients"></ul>
-        <h3>作り方</h3>
-        <ol id="detailSteps"></ol>
-        <p class="small muted">
-          加熱時間は目安です。火の通りを確かめてください。<span id="detailCheck"></span>
-        </p>
-        <h3>保存</h3>
-        <p id="detailStorage"></p>
-      </div>
-    </dialog>
-    <script type="module" src="./js/app.js"></script>
-  </body>
-</html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#185b56"><title>ハラオチ診断</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#203331;font-family:system-ui,-apple-system,"Noto Sans",sans-serif;line-height:1.8}main{max-width:710px;margin:auto;padding:24px 16px 64px}header{padding:16px 0 24px;color:#185b56;font-size:13px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(30px,7vw,48px);line-height:1.3;margin:8px 0 20px}h2{font-size:24px;line-height:1.5}h3{font-size:18px;margin:12px 0 4px}p{margin:8px 0 16px}.card{background:white;border:1px solid #dce6e3;border-radius:22px;padding:clamp(20px,5vw,36px);margin:12px 0;box-shadow:0 8px 32px #193e3510}.tag{color:#185b56;font-size:12px;font-weight:700;letter-spacing:.1em}.muted,small{color:#60736e;font-size:13px}button{font:inherit;cursor:pointer;border:1px solid #d2dfda;border-radius:12px;padding:13px 18px;background:white;color:#203331;text-align:left;width:100%;margin:5px 0}button:hover,button:focus-visible{background:#e4f2ed;outline:2px solid #49877c}button.primary{background:#185b56;color:white;text-align:center;border:0;font-weight:bold}button.primary:hover{background:#124943}button:disabled{opacity:.4;cursor:default}.bar{height:7px;background:#e1eae6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#368c7b;border-radius:8px;transition:width .2s}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.row button{width:auto}.score{margin:15px 0}.score .row{font-size:14px}details{border-top:1px solid #e2e9e6;padding:13px 0}summary{cursor:pointer;font-weight:700;color:#185b56}.case{background:#f2f6f4;padding:16px;border-radius:12px;margin:16px 0}.question{font-weight:bold;font-size:20px;line-height:1.6}footer{text-align:center;color:#60736e;font-size:12px;margin-top:25px}textarea{font:inherit;width:100%;padding:12px;border:1px solid #cddbd6;border-radius:10px;min-height:90px}button.chosen{border:2px solid #185b56;background:#e4f2ed}#screen:focus{outline:none}
+</style></head><body><main><header>J-Win チームA ｜ PROTOTYPE</header><div id="screen" tabindex="-1"></div><footer>ハラオチ大事マンブラザーズ ｜ 対話のための試作版</footer></main><script>
+const types=[
+{name:'目的・成果',title:'必要性を確かめたい',desc:'女性活躍推進が何を実現するためのものなのか、具体的な成果とのつながりを知りたいという関心です。',view:'多様な経験や視点が意思決定に反映される可能性があります。ただし人数を増やすだけで成果が保証されるわけではなく、発言できる環境や評価の公平性も必要です。',scenario:'管理職の構成を見直した会社。新しい意見が出た一方、意思決定に時間がかかるようになりました。',prompt:'どんな成果を、どの期間で確認できれば、取り組みの価値を判断できますか？'},
+{name:'公平性・機会',title:'公平な登用を考えたい',desc:'能力に基づく登用と、機会の格差への対応をどう両立させるかが気になる傾向です。',view:'同じ基準で評価することと、基準に到達するための機会を公平にすることは区別できます。補正の方法が適切かは、個々の事情や評価基準を踏まえて検討する必要があります。',scenario:'同期の一人が育児のため一年休業し、昇格が遅れました。復帰後の研修や挑戦機会を増やす案が出ています。',prompt:'どんな支援であれば、本人にも他の従業員にも公平だと説明できるでしょうか？'},
+{name:'数値目標',title:'数字の意味を確かめたい',desc:'女性管理職比率などの数値が目的化してしまわないかという関心です。',view:'目標は進捗や偏りを把握する手段になり得ます。一方で、人数だけを追うと評価への不信や負担が生じる可能性があります。目標の根拠と選考過程を検証することが大切です。',scenario:'管理職比率の目標が設定された職場で、昇格した女性が「数字のために選ばれたのでは」と言われました。',prompt:'人数以外にどんな指標や選考の説明があれば、納得感を高められるでしょうか？'},
+{name:'自分事化',title:'自分との接点を見つけたい',desc:'自分の職場や日々の行動にどう関係するのかを知りたいという関心です。',view:'身近な仕事の割り振り、育成、声かけにも、挑戦機会を広げる余地があります。自分一人で制度全体を変える必要はありません。',scenario:'管理職が育児中の部下を気遣い、本人に確認せず重要な仕事から外しました。',prompt:'相手への配慮と、本人が選択できる機会をどう両立できるでしょうか？'},
+{name:'本音・対話',title:'率直に話せる場を求めたい',desc:'疑問や反対意見を言いにくいこと、異なる立場の声が見えにくいことへの関心です。',view:'疑問を持つことと、他者の機会を否定することは別です。推進する側もされる側も、感じていることを話し合える環境が必要です。',scenario:'会議では全員が推進に賛成しましたが、終了後に「本当は納得していない」という声が出ました。',prompt:'どんな聞き方や場のルールなら、安心して異なる意見を話せるでしょうか？'},
+{name:'現場負担・弊害',title:'光と影を両方考えたい',desc:'取り組みのメリットだけでなく、現場への負担や意図しない影響も考えたいという関心です。',view:'施策には期待される効果と副作用があり得ます。負担や不公平感を把握し、関係者と話し合って改善することも推進の一部です。',scenario:'両立支援制度の利用が増えた職場で、残った従業員の業務負担が増えています。',prompt:'制度利用者と周囲の双方が働きやすくなるよう、何を見直せるでしょうか？'}
+];
+const questions=[
+[0,'女性管理職を増やすことで、組織にどのような成果があるのか分からない。'],
+[1,'女性を優先的に登用することは、公平な評価と矛盾するのではないかと感じる。'],
+[2,'管理職比率などの数値目標が、目的そのものになっていないか気になる。'],
+[3,'女性活躍推進について、自分に何ができるのか具体的にイメージできない。'],
+[4,'女性活躍推進への疑問を率直に話すのは難しいと感じる。'],
+[5,'推進によって他の従業員の負担が増えることが心配だ。'],
+[0,'なぜ今、女性活躍推進に取り組む必要があるのか、説明できる自信がない。'],
+[1,'育児などで生じるキャリアの差を補うことが、どこまで公平なのか迷う。'],
+[2,'女性が昇格したとき、数値目標のためだと見られてしまうことが気になる。'],
+[3,'自分の職場では既に公平に働けているので、取り組みとの接点が見えない。'],
+[4,'推進のメリットだけでなく、当事者の率直な経験をもっと聞きたい。'],
+[5,'推進による弊害が起きたとき、施策を柔軟に見直せるか気になる。']
+];
+let answers=[],idx=0;const screen=document.querySelector('#screen');
+function show(html){screen.innerHTML=html;screen.focus();window.scrollTo(0,0)}
+function home(){answers=[];idx=0;show('<div class="card"><div class="tag">SELF REFLECTION ・ 12 QUESTIONS</div><h1>あなたのモヤモヤ、<br>どこから？</h1><p>女性活躍推進について、ふと感じる疑問。<br>その気持ちを整理し、自分なりに考えるきっかけを見つけてみませんか。</p><div class="case">約3分・12問<br>正解も不正解もありません。<br>回答は送信・保存されません。</div><button class="primary" onclick="quiz()">診断をはじめる →</button><button onclick="library()">モヤモヤ別ハンドブックを見る</button><p class="muted">これは性格や価値観の優劣を判定するものではありません。科学的に検証された心理尺度ではなく、対話のための自己整理ツールです。</p></div>')}
+function quiz(){const q=questions[idx];show('<div class="card"><div class="row"><span class="tag">QUESTION '+(idx+1)+' / '+questions.length+'</span><span class="muted">'+Math.round(idx/questions.length*100)+'%</span></div><div class="bar"><i style="width:'+idx/questions.length*100+'%"></i></div><h2 class="question">'+q[1]+'</h2><p class="muted">現在の自分の気持ちに近いものを選んでください。</p>'+['とてもそう思う','ややそう思う','どちらともいえない','あまりそう思わない','そう思わない','分からない・経験がない'].map((v,i)=>'<button class="'+(answers[idx]===(i===5?null:4-i)?'chosen':'')+'" onclick="answer('+i+')">'+v+'</button>').join('')+'<div class="row"><button onclick="back()">← 戻る</button><span class="muted">匿名・回答は端末内のみ</span></div></div>')}
+function answer(i){answers[idx]=i===5?null:4-i;idx++;idx===questions.length?result():quiz()}
+function back(){if(idx>0){idx--;quiz()}else{home()}}
+function article(t){return '<h3>考え方のヒント</h3><p>'+t.view+'</p><div class="case"><div class="tag">CASE STUDY（架空の事例）</div><p>'+t.scenario+'</p><b>あなたならどう考えますか？</b><p>'+t.prompt+'</p></div>'}
+function result(){const scores=types.map((t,i)=>{let a=answers.filter((v,j)=>questions[j][0]===i&&v!==null);return {...t,i,score:a.length?a.reduce((s,v)=>s+v,0)/a.length*25:null,n:a.length}});const sorted=scores.filter(s=>s.score!==null).sort((a,b)=>b.score-a.score);const top=sorted.filter(s=>s.score>=50&&s.score===sorted[0]?.score);show('<div class="card"><div class="tag">YOUR REFLECTION</div><h1>'+ (top.length?top.map(t=>t.title).join(' / '):'気になる点を自由に探してみましょう')+'</h1><p>'+ (top.length?'回答上、特に関心が高かったテーマです。タイプを固定するものではありません。':'強いモヤモヤは特定されませんでした。未回答のテーマや事例も自由に確認できます。')+'</p>'+scores.map(s=>'<div class="score"><div class="row"><b>'+s.name+'</b><span>'+ (s.score===null?'判定なし':Math.round(s.score)+' / 100')+'</span></div><div class="bar"><i style="width:'+(s.score||0)+'%"></i></div><small>'+s.n+'/2問回答</small></div>').join('')+'</div>'+top.map(t=>'<div class="card"><h2>'+t.name+'</h2><p>'+t.desc+'</p>'+article(t)+'</div>').join('')+'<div class="card"><h2>ほかのモヤモヤも見てみる</h2>'+types.map(t=>'<details><summary>'+t.name+'</summary><p>'+t.desc+'</p>'+article(t)+'</details>').join('')+'<h3>気づき・残った疑問</h3><textarea placeholder="自分の言葉で整理してみましょう（保存されません）"></textarea><button class="primary" onclick="home()">もう一度診断する</button><button onclick="idx=11;quiz()">最後の回答に戻る</button></div>')}
+function library(){show('<div class="card"><div class="tag">HANDBOOK</div><h2>モヤモヤ別ハンドブック</h2><p>気になるテーマを開いてみてください。</p>'+types.map(t=>'<details><summary>'+t.name+'｜'+t.title+'</summary><p>'+t.desc+'</p>'+article(t)+'</details>').join('')+'<button class="primary" onclick="home()">トップに戻る</button></div>')}
+home();
+</script></body></html>
